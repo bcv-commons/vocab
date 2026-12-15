@@ -1,4 +1,5 @@
-// label → BHSA/API code maps for the filter panel.
+// label → API code maps for the filter panel (shoresh keeps the BHSA-style codes
+// and maps them to MACULA classes server-side).
 // Human-readable labels are what the UI shows; codes are what the API receives.
 
 // ── Hebrew / Aramaic ──────────────────────────────────────────────────────────

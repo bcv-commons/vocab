@@ -47,9 +47,11 @@ maps the filter UI to query params and calls `GET /words`, expecting a response
 of `{ language, total_pool, count, words: WordEntry[] }`. The per-word shape is
 in `src/types.ts`. Point it at a different host via `VITE_API_URL`.
 
-The Python extractor in `../tools/export_bhsa.py` documents how the BHSA word
-records were produced from `text-fabric` (used to build the API's data); the
-frontend no longer reads any static word file.
+The API is shoresh from [bcv-commons/geza](https://github.com/bcv-commons/geza).
+Its `/words` feed (`shoresh/words_macula.py`) builds these records from the
+MACULA Hebrew and Greek trees; `lex` is a MACULA lexeme id (for example
+`hbo:0559`) for Hebrew and Aramaic and the lemma for Greek. The frontend reads
+no static word file and needs no Python or text-fabric.
 
 ## Gloss languages
 
@@ -77,4 +79,6 @@ in `public/fonts/`, `@font-face` it, and put it first in the `--hebrew` stack in
 ## Credits & licence
 
 Algorithm and concept: Christian Canu Højgaard (ch-jensen/Vocab).
-Underlying data: ETCBC **BHSA**, CC BY-NC-SA. Keep attribution intact.
+Underlying data: **MACULA Hebrew** and **MACULA Greek** by Clear Bible, CC BY 4.0,
+served through geza's shoresh API. See the root `README.md` for the full
+attribution, or `GET /licenses?path=/words` on the API. Keep attribution intact.

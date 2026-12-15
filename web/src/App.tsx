@@ -144,7 +144,11 @@ export default function App() {
           <a href="https://github.com/ch-jensen/Vocab" target="_blank" rel="noreferrer">
             ch-jensen/Vocab
           </a>{' '}
-          by Christian Canu Højgaard · data © ETCBC (CC BY-NC-SA)
+          by Christian Canu Højgaard · data:{' '}
+          <a href="https://github.com/bcv-commons/vocab#credits--licence" target="_blank" rel="noreferrer">
+            MACULA Hebrew and Greek
+          </a>{' '}
+          (Clear Bible et al., CC BY 4.0)
         </p>
       </header>
 
