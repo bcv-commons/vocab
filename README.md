@@ -10,7 +10,6 @@ spaced-repetition logic, scoring, and gloss customisation run in the browser.
 | Path        | What                                                                       |
 | ----------- | -------------------------------------------------------------------------- |
 | `web/`      | The app — Vite + React + TypeScript SPA. **Start here** (`web/README.md`).  |
-| `tools/`    | `export_bhsa.py` — extracts BHSA word records from `text-fabric` (data-pipeline reference for the API). |
 | `example/`  | Upstream original Python/Jupyter app, kept locally as reference (git-ignored). |
 
 ## Quick start
@@ -41,4 +40,19 @@ deployed site calls it directly — no proxy needed.
 ## Credits & licence
 
 Algorithm and concept: Christian Canu Højgaard (ch-jensen/Vocab).
-Underlying linguistic data: ETCBC **BHSA**, CC BY-NC-SA — keep attribution intact.
+
+Word data comes from the shoresh word API of
+[bcv-commons/geza](https://github.com/bcv-commons/geza) (`shoresh/words_macula.py`),
+which is built on MACULA. Per geza's README, the deployed service has read no
+non-commercial data since 2026-10-10. Sources:
+
+- **MACULA Hebrew** ([Clear-Bible/macula-hebrew](https://github.com/Clear-Bible/macula-hebrew)), CC BY 4.0:
+  Biblica, Inc. / Clear Bible; Westminster Hebrew Syntax © Groves Center (CC BY 4.0);
+  OpenScriptures Hebrew Bible morphology (CC BY 4.0); Westminster Leningrad Codex text (public domain).
+- **MACULA Greek** ([Clear-Bible/macula-greek](https://github.com/Clear-Bible/macula-greek)), CC BY 4.0:
+  Clear Bible (Nestle 1904 text: public domain).
+- English glosses also draw on BibleOL lexeme glosses (MIT, © 2015 Ezer IT Consulting) and the
+  STEPBible Translators Brief lexicons TBESH/TBESG (CC BY 4.0, Tyndale House, STEPBible.org).
+
+The full, current source list for each route is served by the API itself:
+`GET /licenses?path=/words`. Keep these attributions intact.
